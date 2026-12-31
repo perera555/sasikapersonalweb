@@ -1,6 +1,6 @@
 "use client";
 
-import { useActionState, useEffect, useState } from "react";
+import { useActionState, useEffect, useRef, useState } from "react";
 import { upload } from "@vercel/blob/client";
 import type { Media, SiteContent } from "@/lib/default-content";
 import { saveSiteContent, type FormState } from "./actions";
@@ -205,6 +205,11 @@ function Uploader({
 }) {
   const [status, setStatus] = useState("");
   const [error, setError] = useState("");
+  // Uploads take a while: use the newest callback, so edits made meanwhile aren't lost.
+  const latest = useRef(onUploaded);
+  useEffect(() => {
+    latest.current = onUploaded;
+  });
 
   async function send(files: File[]) {
     setError("");
@@ -229,7 +234,7 @@ function Uploader({
       setError(e instanceof Error ? e.message : "Upload failed. Please try again.");
     }
     setStatus("");
-    if (done.length) onUploaded(done);
+    if (done.length) latest.current(done);
   }
 
   return (
