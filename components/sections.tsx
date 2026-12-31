@@ -2,10 +2,10 @@ import Link from "next/link";
 import { Container } from "@/components/site-chrome";
 import { TiltCard } from "@/components/tilt-card";
 import { ContactForm } from "@/components/contact-form";
-import type { Job, SiteContent } from "@/lib/content";
+import type { Job, SiteContent } from "@/lib/default-content";
 
 // Building blocks shared by the home page and the dedicated pages (/about, /experience…).
-// The text itself lives in lib/content.ts.
+// The text itself is edited in /admin.
 
 type C = { c: SiteContent };
 

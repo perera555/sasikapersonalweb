@@ -1,5 +1,5 @@
 import Image from "next/image";
-import type { Media, Place } from "@/lib/travel";
+import type { Media, Place } from "@/lib/default-content";
 
 function MediaItem({ m, place }: { m: Media; place: string }) {
   const frame = "aspect-[4/3] w-full rounded-xl bg-accent-soft";

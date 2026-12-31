@@ -1,16 +1,21 @@
 import { PageHeader } from "@/components/page-header";
 import { RelatedPages, Section, SkillsGrid } from "@/components/sections";
-import { content as c } from "@/lib/content";
+import { getContent } from "@/lib/content";
 import { relatedTo } from "@/lib/navigation";
 import { pageMetadata } from "@/lib/site";
 
-export const metadata = pageMetadata(
-  "/skills",
-  "Skills & Expertise",
-  `Skills of ${c.profile.name}: ${c.skillGroups.map((g) => g.name).join(", ")}.`,
-);
+export async function generateMetadata() {
+  const c = await getContent();
+  return pageMetadata(
+    c.profile,
+    "/skills",
+    "Skills & Expertise",
+    `Skills of ${c.profile.name}: ${c.skillGroups.map((g) => g.name).join(", ")}.`,
+  );
+}
 
-export default function SkillsPage() {
+export default async function SkillsPage() {
+  const c = await getContent();
   return (
     <>
       <PageHeader

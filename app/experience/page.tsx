@@ -1,17 +1,22 @@
 import Link from "next/link";
 import { PageHeader } from "@/components/page-header";
 import { ExperienceTimeline, pillLink, RelatedPages, Section } from "@/components/sections";
-import { content as c } from "@/lib/content";
+import { getContent } from "@/lib/content";
 import { relatedTo } from "@/lib/navigation";
 import { pageMetadata } from "@/lib/site";
 
-export const metadata = pageMetadata(
-  "/experience",
-  "Career Experience",
-  `Career history of ${c.profile.name}: warehouse, inventory, stock control and front office roles in Cambodia and Sri Lanka.`,
-);
+export async function generateMetadata() {
+  const c = await getContent();
+  return pageMetadata(
+    c.profile,
+    "/experience",
+    "Career Experience",
+    `Career history of ${c.profile.name}: warehouse, inventory, stock control and front office roles in Cambodia and Sri Lanka.`,
+  );
+}
 
-export default function ExperiencePage() {
+export default async function ExperiencePage() {
+  const c = await getContent();
   return (
     <>
       <PageHeader

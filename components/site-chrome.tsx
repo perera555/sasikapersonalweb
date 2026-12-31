@@ -1,24 +1,24 @@
 import Image from "next/image";
 import Link from "next/link";
-import { DesktopNav, MobileMenu } from "@/components/main-nav";
-import { content } from "@/lib/content";
+import { Suspense } from "react";
+import { DesktopNav, MobileMenu, NavLinks } from "@/components/main-nav";
+import { getContent } from "@/lib/content";
 import { allPages } from "@/lib/navigation";
-
-const p = content.profile;
 
 export function Container({ children, className = "" }: { children: React.ReactNode; className?: string }) {
   return <div className={`mx-auto w-full max-w-5xl px-4 sm:px-6 ${className}`}>{children}</div>;
 }
 
-function Avatar({ className }: { className: string }) {
+function Avatar({ photo, className }: { photo: string; className: string }) {
   return (
     <span className={`shrink-0 overflow-hidden rounded-lg bg-white shadow-md ${className}`}>
-      <Image src={p.photo} alt="" width={80} height={80} className="size-full object-cover object-top" />
+      <Image src={photo} alt="" width={80} height={80} className="size-full object-cover object-top" />
     </span>
   );
 }
 
-export function SiteHeader() {
+export async function SiteHeader() {
+  const p = (await getContent()).profile;
   return (
     <header className="sticky top-0 z-50 border-b border-border/70 bg-background/75 backdrop-blur-xl print:hidden">
       <a
@@ -29,13 +29,15 @@ export function SiteHeader() {
       </a>
       <div className="mx-auto flex h-16 w-full max-w-7xl items-center justify-between gap-3 px-4 sm:px-6">
         <Link href="/" className="group flex min-w-0 items-center gap-2.5 font-semibold tracking-tight" aria-label={`${p.name}, home`}>
-          <Avatar className="size-9 transition-transform group-hover:-rotate-6" />
+          <Avatar photo={p.photo} className="size-9 transition-transform group-hover:-rotate-6" />
           <span className="leading-tight">
             <span className="block whitespace-nowrap">{p.name}</span>
             <span className="hidden text-[11px] font-normal whitespace-nowrap text-muted sm:block">{p.role}</span>
           </span>
         </Link>
-        <DesktopNav />
+        <Suspense fallback={<NavLinks pathname="" />}>
+          <DesktopNav />
+        </Suspense>
         <div className="flex items-center gap-3">
           <Link
             href="/contact"
@@ -43,20 +45,23 @@ export function SiteHeader() {
           >
             Get in touch
           </Link>
-          <MobileMenu />
+          <Suspense>
+            <MobileMenu />
+          </Suspense>
         </div>
       </div>
     </header>
   );
 }
 
-export function SiteFooter() {
+export async function SiteFooter() {
+  const p = (await getContent()).profile;
   return (
     <footer className="relative mt-auto overflow-hidden border-t border-border bg-surface/60 print:hidden">
       <Container className="relative grid gap-10 py-14 sm:grid-cols-[1.5fr_1fr]">
         <div>
           <Link href="/" className="flex items-center gap-3 font-semibold tracking-tight">
-            <Avatar className="size-10" />
+            <Avatar photo={p.photo} className="size-10" />
             <span>
               <span className="block font-display text-lg">{p.name}</span>
               <span className="block text-xs font-normal text-muted">{p.role}</span>
@@ -87,7 +92,12 @@ export function SiteFooter() {
       </Container>
       <Container className="flex flex-col gap-2 border-t border-border py-6 text-xs text-muted sm:flex-row sm:justify-between">
         <p>© {p.name}</p>
-        <p>{p.location}</p>
+        <p className="flex gap-5">
+          <span>{p.location}</span>
+          <Link href="/admin" prefetch={false} className="font-medium hover:text-accent">
+            Admin
+          </Link>
+        </p>
       </Container>
     </footer>
   );

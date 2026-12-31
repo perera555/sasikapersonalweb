@@ -5,6 +5,8 @@ const nextConfig: NextConfig = {
   experimental: {
     agentFeedback: true,
   },
+  // Photos uploaded in /admin are stored in Vercel Blob
+  images: { remotePatterns: [{ protocol: "https", hostname: "*.public.blob.vercel-storage.com" }] },
   cacheComponents: true,
   partialPrefetching: true,
   turbopack: {

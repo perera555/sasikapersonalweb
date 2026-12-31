@@ -33,7 +33,11 @@ const linkCls = (active: boolean) =>
   `rounded-full px-3 py-1.5 transition-colors hover:bg-accent-soft hover:text-foreground ${active ? "bg-accent-soft text-foreground" : ""}`;
 
 export function DesktopNav() {
-  const pathname = usePathname();
+  return <NavLinks pathname={usePathname()} />;
+}
+
+/** The links alone; also shown while the current page's address is still loading. */
+export function NavLinks({ pathname }: { pathname: string }) {
   return (
     <nav aria-label="Main" className="hidden lg:block">
       <ul className="flex items-center gap-0.5 text-sm text-muted">

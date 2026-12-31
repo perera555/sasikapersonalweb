@@ -1,14 +1,20 @@
 import { PageHeader } from "@/components/page-header";
 import { RelatedPages, Section } from "@/components/sections";
 import { TravelGallery } from "@/components/travel";
-import { content as c } from "@/lib/content";
+import { getContent } from "@/lib/content";
 import { relatedTo } from "@/lib/navigation";
 import { pageMetadata } from "@/lib/site";
-import { places } from "@/lib/travel";
 
-export const metadata = pageMetadata("/travel", "Travel", `Travel photos and videos by ${c.profile.name}.`);
+export async function generateMetadata() {
+  const c = await getContent();
+  return pageMetadata(
+    c.profile,
+    "/travel", "Travel", `Travel photos and videos by ${c.profile.name}.`,
+  );
+}
 
-export default function TravelPage() {
+export default async function TravelPage() {
+  const c = await getContent();
   return (
     <>
       <PageHeader
@@ -18,7 +24,7 @@ export default function TravelPage() {
         intro={<p>Photos and videos from my travels.</p>}
       />
       <Section eyebrow="Gallery" title="Photos & videos">
-        <TravelGallery places={places} />
+        <TravelGallery places={c.travel} />
       </Section>
       <RelatedPages items={relatedTo("/travel")} />
     </>

@@ -1,16 +1,21 @@
 import { PageHeader } from "@/components/page-header";
 import { CertificationList, EducationCards, RelatedPages, Section } from "@/components/sections";
-import { content as c } from "@/lib/content";
+import { getContent } from "@/lib/content";
 import { relatedTo } from "@/lib/navigation";
 import { pageMetadata } from "@/lib/site";
 
-export const metadata = pageMetadata(
-  "/education",
-  "Education & Certificates",
-  `Education and certificates of ${c.profile.name}: procurement and supply chain studies, Lean Six Sigma Green Belt and forklift operation.`,
-);
+export async function generateMetadata() {
+  const c = await getContent();
+  return pageMetadata(
+    c.profile,
+    "/education",
+    "Education & Certificates",
+    `Education and certificates of ${c.profile.name}: procurement and supply chain studies, Lean Six Sigma Green Belt and forklift operation.`,
+  );
+}
 
-export default function EducationPage() {
+export default async function EducationPage() {
+  const c = await getContent();
   return (
     <>
       <PageHeader

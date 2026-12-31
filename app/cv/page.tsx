@@ -1,13 +1,17 @@
 import Image from "next/image";
 import { Breadcrumbs } from "@/components/page-header";
 import { Container } from "@/components/site-chrome";
-import { content as c } from "@/lib/content";
+import { getContent } from "@/lib/content";
 import { pageMetadata } from "@/lib/site";
 import { PrintButton } from "./print-button";
 
-const p = c.profile;
-
-export const metadata = pageMetadata("/cv", "Curriculum Vitae (CV)", `Curriculum vitae of ${p.name}, ${p.role}: experience, education, certificates and skills.`);
+export async function generateMetadata() {
+  const c = await getContent();
+  return pageMetadata(
+    c.profile,
+    "/cv", "Curriculum Vitae (CV)", `Curriculum vitae of ${c.profile.name}, ${c.profile.role}: experience, education, certificates and skills.`,
+  );
+}
 
 function H({ children }: { children: React.ReactNode }) {
   return (
@@ -29,7 +33,9 @@ function Row({ title, sub, when }: { title: string; sub: string; when?: string }
   );
 }
 
-export default function CvPage() {
+export default async function CvPage() {
+  const c = await getContent();
+  const p = c.profile;
   return (
     <Container className="max-w-4xl pt-10 pb-16 print:max-w-none print:p-0">
       <Breadcrumbs items={[{ name: "CV", href: "/cv" }]} />

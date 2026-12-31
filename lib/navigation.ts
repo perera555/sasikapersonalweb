@@ -7,6 +7,7 @@ export const pages: PageLink[] = [
   { href: "/skills", label: "Skills & Expertise", short: "Skills", text: "Inventory, supply chain, quality and production skills." },
   { href: "/education", label: "Education & Certificates", short: "Education", text: "Procurement studies, Lean Six Sigma and more." },
   { href: "/travel", label: "Travel", short: "Travel", text: "Photos and videos from places I've been." },
+  { href: "/blog", label: "Blog", short: "Blog", text: "Stories and lessons from work and travel." },
   { href: "/cv", label: "CV", short: "CV", text: "My full CV, ready to print or save as a PDF." },
 ];
 

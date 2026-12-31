@@ -2,34 +2,41 @@ import Image from "next/image";
 import Link from "next/link";
 import { AboutBody, CertificationList, ContactPanel, ExperienceTimeline, pillLink, Section, SkillsGrid, Stats } from "@/components/sections";
 import { Container } from "@/components/site-chrome";
+import { PostCards } from "@/components/post-cards";
 import { TravelGallery } from "@/components/travel";
-import { content as c } from "@/lib/content";
+import { getContent, getPosts } from "@/lib/content";
+import type { SiteContent } from "@/lib/default-content";
 import { getSiteUrl, homeTitle, jsonLd, pageMetadata } from "@/lib/site";
-import { places } from "@/lib/travel";
 
-const p = c.profile;
+export async function generateMetadata() {
+  const { profile } = await getContent();
+  return pageMetadata(profile, "/", homeTitle(profile), profile.tagline);
+}
 
-export const metadata = pageMetadata("/", homeTitle, p.tagline);
+function personSchema(c: SiteContent) {
+  const p = c.profile;
+  return {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    name: p.name,
+    url: getSiteUrl(),
+    image: new URL(p.photo, getSiteUrl()).toString(),
+    jobTitle: p.role,
+    worksFor: { "@type": "Organization", name: p.company },
+    description: p.tagline,
+    sameAs: [p.linkedin],
+    knowsLanguage: c.languages.map((l) => l.name),
+    knowsAbout: c.skillGroups.map((g) => g.name),
+  };
+}
 
-const personSchema = {
-  "@context": "https://schema.org",
-  "@type": "Person",
-  name: p.name,
-  url: getSiteUrl(),
-  image: `${getSiteUrl()}${p.photo}`,
-  jobTitle: p.role,
-  worksFor: { "@type": "Organization", name: p.company },
-  description: p.tagline,
-  sameAs: [p.linkedin],
-  knowsLanguage: c.languages.map((l) => l.name),
-  knowsAbout: c.skillGroups.map((g) => g.name),
-};
-
-export default function Home() {
+export default async function Home() {
+  const c = await getContent();
+  const posts = await getPosts();
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(personSchema)} />
-      <Hero />
+      <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(personSchema(c))} />
+      <Hero c={c} />
       <Section id="about" index="01" eyebrow="About" title={c.about.heading} action={<More href="/about">More about me</More>}>
         <AboutBody c={c} limit={2} />
       </Section>
@@ -43,8 +50,13 @@ export default function Home() {
         <CertificationList items={c.certifications} />
       </Section>
       <Section id="travel" index="05" eyebrow="Travel" title="Places I've been" action={<More href="/travel">All photos & videos</More>}>
-        <TravelGallery places={places.slice(0, 2)} limit={3} />
+        <TravelGallery places={c.travel.slice(0, 2)} limit={3} />
       </Section>
+      {posts.length > 0 && (
+        <Section id="blog" index="06" eyebrow="Blog" title="Latest posts" action={<More href="/blog">All posts</More>}>
+          <PostCards posts={posts.slice(0, 3)} />
+        </Section>
+      )}
       <section id="contact" className="py-16 sm:py-24">
         <Container>
           <ContactPanel c={c} />
@@ -62,7 +74,8 @@ function More({ href, children }: { href: string; children: React.ReactNode }) {
   );
 }
 
-function Hero() {
+function Hero({ c }: { c: SiteContent }) {
+  const p = c.profile;
   const secondary =
     "rounded-full border border-border bg-surface/80 px-5 py-3 text-sm font-medium backdrop-blur transition hover:-translate-y-0.5 hover:border-foreground/30 hover:shadow-md";
   return (
@@ -99,7 +112,7 @@ function Hero() {
               </a>
             </div>
           </div>
-          <Portrait />
+          <Portrait p={p} />
         </div>
         <Stats c={c} className="rise mt-20 [animation-delay:150ms]" />
       </Container>
@@ -107,7 +120,7 @@ function Hero() {
   );
 }
 
-function Portrait() {
+function Portrait({ p }: { p: SiteContent["profile"] }) {
   const faces = ["Stock", "FIFO", "Lean", "Quality", "Supply", "Safety"];
   return (
     <div className="rise relative mx-auto w-full max-w-xs [animation-delay:100ms]">

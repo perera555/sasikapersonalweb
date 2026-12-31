@@ -1,13 +1,20 @@
 import { Breadcrumbs } from "@/components/page-header";
 import { ContactPanel, RelatedPages } from "@/components/sections";
 import { Container } from "@/components/site-chrome";
-import { content as c } from "@/lib/content";
+import { getContent } from "@/lib/content";
 import { relatedTo } from "@/lib/navigation";
 import { pageMetadata } from "@/lib/site";
 
-export const metadata = pageMetadata("/contact", "Contact", `Get in touch with ${c.profile.name}, ${c.profile.role}.`);
+export async function generateMetadata() {
+  const c = await getContent();
+  return pageMetadata(
+    c.profile,
+    "/contact", "Contact", `Get in touch with ${c.profile.name}, ${c.profile.role}.`,
+  );
+}
 
-export default function ContactPage() {
+export default async function ContactPage() {
+  const c = await getContent();
   return (
     <div className="relative overflow-hidden">
       <div aria-hidden className="glow -top-48 left-1/3 size-[30rem] opacity-50" />
