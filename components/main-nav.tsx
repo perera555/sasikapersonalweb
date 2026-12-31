@@ -86,7 +86,7 @@ export function MobileMenu() {
           className="absolute inset-x-0 top-full max-h-[calc(100dvh-4rem)] overflow-y-auto border-b border-border bg-background/95 shadow-2xl backdrop-blur-xl"
         >
           <ul className="mx-auto max-w-5xl space-y-0.5 px-4 py-4 sm:px-6">
-            {[{ href: "/", label: "Home" }, ...allPages].map((item) => {
+            {[{ href: "/", label: "Home" }, ...allPages, { href: "/admin", label: "Admin" }].map((item) => {
               const active = item.href === "/" ? pathname === "/" : isActive(pathname, item.href);
               return (
                 <li key={item.href}>

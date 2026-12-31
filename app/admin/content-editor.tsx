@@ -76,7 +76,7 @@ function Lines({
 
 function Card({ title, description, children }: { title: string; description?: string; children: React.ReactNode }) {
   return (
-    <section className="rounded-2xl border border-border bg-surface/90 backdrop-blur depth p-5 sm:p-6">
+    <section id={title.toLowerCase().replace(/\W+/g, "-")} className="scroll-mt-20 rounded-2xl border border-border bg-surface/90 backdrop-blur depth p-5 sm:p-6">
       <h2 className="font-semibold tracking-tight">{title}</h2>
       {description && <p className="mt-1 text-sm text-muted">{description}</p>}
       <div className="mt-5 space-y-4">{children}</div>
@@ -307,6 +307,13 @@ export function ContentEditor({ initial }: { initial: SiteContent }) {
       <div>
         <h1 className="font-display text-3xl font-semibold tracking-tight">Edit your website</h1>
         <p className="mt-1 text-sm text-muted">Make changes below, then press Save. Your site updates right away.</p>
+        <nav aria-label="Jump to" className="mt-4 flex flex-wrap gap-2 text-sm">
+          {["Travel", "Blog", "Experience", "Profile", "Contact", "About", "Education", "Certificates", "Skills"].map((t) => (
+            <a key={t} href={`#${t.toLowerCase()}`} className="rounded-full border border-border bg-surface px-4 py-1.5 font-medium text-accent">
+              {t}
+            </a>
+          ))}
+        </nav>
       </div>
 
       <Card title="Profile" description="Shown at the top of your website.">

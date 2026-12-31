@@ -40,6 +40,13 @@ export async function SiteHeader() {
         </Suspense>
         <div className="flex items-center gap-3">
           <Link
+            href="/admin"
+            prefetch={false}
+            className="hidden shrink-0 rounded-full border border-border bg-surface px-4 py-2 text-sm font-medium transition hover:-translate-y-0.5 lg:inline-block"
+          >
+            Admin
+          </Link>
+          <Link
             href="/contact"
             className="hidden shrink-0 rounded-full bg-foreground px-4 py-2 text-sm font-medium text-background shadow-sm transition hover:-translate-y-0.5 hover:shadow-md lg:inline-block"
           >
