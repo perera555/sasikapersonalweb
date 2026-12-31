@@ -26,6 +26,7 @@ export const defaultContent = {
     location: "Phnom Penh, Cambodia",
     nationality: "Sri Lankan",
     email: "shasika.sasanka45@gmail.com",
+    whatsapp: "+855 11 877 410", // with country code; empty = no button
     linkedin: "https://www.linkedin.com/in/shasika-perera-954766227",
     photo: "/shasika-perera.jpg",
     tagline:

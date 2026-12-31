@@ -223,6 +223,20 @@ export function ContactPanel({ c, index, headingLevel = 2 }: C & { index?: strin
           {c.contact.heading}
         </Heading>
         <p className="mt-4 opacity-70">{c.contact.text}</p>
+        {p.whatsapp && (
+          <a
+            href={`https://wa.me/${p.whatsapp.replace(/\D/g, "")}?text=${encodeURIComponent(`Hello ${p.name}, I found you through your website.`)}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-8 inline-flex items-center gap-2.5 rounded-full bg-[#25d366] px-6 py-3 text-sm font-semibold text-[#06291a] transition hover:-translate-y-0.5"
+          >
+            <svg aria-hidden viewBox="0 0 24 24" className="size-5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M3 21l1.7-5A8.5 8.5 0 1 1 8 19.3L3 21z" />
+              <path d="M9 8.5c0 3.5 3 6.5 6.5 6.5l.5-1.8-2-.9-1 .9a5 5 0 0 1-2.200-2.200l.9-1-.9-2L9 8.500z" fill="currentColor" stroke="none" />
+            </svg>
+            Chat on WhatsApp
+          </a>
+        )}
         <ul className="mt-8 space-y-2 text-sm">
           {p.email && (
             <li>

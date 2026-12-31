@@ -82,6 +82,8 @@ export function sanitizeContent(input: unknown): SiteContent {
       location: str(p.location, 120),
       nationality: str(p.nationality, 60),
       email: str(p.email, 200),
+      // Text saved before this field existed gets the starting number; an emptied field stays empty.
+      whatsapp: typeof p.whatsapp === "string" ? str(p.whatsapp, 30).replace(/[^\d+ ]/g, "") : defaultContent.profile.whatsapp,
       linkedin: link(p.linkedin) || defaultContent.profile.linkedin,
       photo: picture(p.photo),
       tagline: str(p.tagline, 500),

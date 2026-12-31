@@ -413,6 +413,7 @@ export function ContentEditor({ initial }: { initial: SiteContent }) {
       <Card title="Contact">
         <div className={grid2}>
           <Field label="Email" value={p.email} onChange={(v) => setProfile({ email: v })} />
+          <Field label="WhatsApp number" value={p.whatsapp} placeholder="+855 11 877 410" hint="Start with the country code (+855 or +94). Empty = no button." onChange={(v) => setProfile({ whatsapp: v })} />
           <Field label="LinkedIn URL" value={p.linkedin} onChange={(v) => setProfile({ linkedin: v })} />
         </div>
         <Field label="Contact heading" value={c.contact.heading} onChange={(v) => setC({ ...c, contact: { ...c.contact, heading: v } })} />
